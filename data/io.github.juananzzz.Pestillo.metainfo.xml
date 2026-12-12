@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.juananzzz.Pestillo</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Pestillo</name>
+  <summary>Block the apps you choose, for as long as you choose</summary>
+  <summary xml:lang="es">Bloquea las apps que elijas, el tiempo que elijas</summary>
+
+  <developer id="io.github.juananzzz">
+    <name>juananzzz</name>
+  </developer>
+
+  <description>
+    <p>
+      Pestillo closes the apps on a list while a block is running, and keeps closing them
+      if you open them again. Use it to stay away from games, browsers or chats for a while.
+    </p>
+    <ul>
+      <li>Lists of apps to block, with ready-made ones for browsers, games and messaging</li>
+      <li>Timer or pomodoro, with free breaks in between</li>
+      <li>Schedules that start a block on their own</li>
+      <li>A block keeps going after closing the window, killing the process or rebooting</li>
+      <li>Strict mode, which can't be stopped early</li>
+      <li>Tray icon and stats: time blocked per day and streak</li>
+      <li>Works with regular apps and Flatpaks, in 10 languages</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">pestillo.desktop</launchable>
+  <provides>
+    <binary>pestillo</binary>
+  </provides>
+
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>block</keyword>
+    <keyword>focus</keyword>
+    <keyword>distraction</keyword>
+    <keyword>pomodoro</keyword>
+    <keyword>timer</keyword>
+  </keywords>
+
+  <url type="homepage">https://github.com/juananzzz/pestillo</url>
+  <url type="bugtracker">https://github.com/juananzzz/pestillo/issues</url>
+  <url type="vcs-browser">https://github.com/juananzzz/pestillo</url>
+  <url type="translate">https://github.com/juananzzz/pestillo/tree/main/src/pestillo/locales</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Starting a block, and a block in progress</caption>
+      <image>https://raw.githubusercontent.com/juananzzz/pestillo/main/docs/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-12">
+      <description>
+        <p>First public release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

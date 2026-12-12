@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pestillo"
+dynamic = ["version"]
+description = "Block the apps you choose, for as long as you choose (Linux)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+authors = [{ name = "juananzzz" }]
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9", "PyQt6>=6.4"]
+keywords = ["focus", "blocker", "pomodoro", "productivity", "linux"]
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Environment :: X11 Applications :: Qt",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/juananzzz/pestillo"
+Issues = "https://github.com/juananzzz/pestillo/issues"
+Changelog = "https://github.com/juananzzz/pestillo/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pestillo = "pestillo.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "pestillo.__version__" }
+
+[tool.setuptools.package-data]
+pestillo = ["icons/*.svg", "locales/*.json"]

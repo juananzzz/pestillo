@@ -1,0 +1,16 @@
+[Unit]
+Description=Pestillo: schedules, app blocking and tray icon
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=@BIN@ daemon
+# Killed? Back in 2 seconds. A clean exit (Quit from the tray) is not restarted.
+Restart=always
+RestartPreventExitStatus=0
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
