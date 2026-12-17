@@ -150,5 +150,6 @@
  "{m} minutes.": "{m} 分钟。",
  "{time} blocked in {n} rounds; ends at {end}.": "共 {n} 轮，屏蔽 {time}；{end} 结束。",
  "“Add time” button": "“延长”按钮",
- "“{name}” started": "“{name}”已开始"
+ "“{name}” started": "“{name}”已开始",
+ "Show notifications": "显示通知"
 }

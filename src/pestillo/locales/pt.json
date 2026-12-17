@@ -150,5 +150,6 @@
  "{m} minutes.": "{m} minutos.",
  "{time} blocked in {n} rounds; ends at {end}.": "{time} de bloqueio em {n} rodadas; termina às {end}.",
  "“Add time” button": "Botão “adicionar tempo”",
- "“{name}” started": "“{name}” começou"
+ "“{name}” started": "“{name}” começou",
+ "Show notifications": "Mostrar notificações"
 }

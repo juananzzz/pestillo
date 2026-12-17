@@ -150,5 +150,6 @@
  "{m} minutes.": "{m} мин.",
  "{time} blocked in {n} rounds; ends at {end}.": "{time} блокировки, раундов: {n}; конец в {end}.",
  "“Add time” button": "Кнопка «добавить время»",
- "“{name}” started": "«{name}» началось"
+ "“{name}” started": "«{name}» началось",
+ "Show notifications": "Показывать уведомления"
 }

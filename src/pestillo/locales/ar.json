@@ -150,5 +150,6 @@
  "{m} minutes.": "{m} دقيقة.",
  "{time} blocked in {n} rounds; ends at {end}.": "{time} حظر في {n} جولات؛ ينتهي في {end}.",
  "“Add time” button": "زر «إضافة وقت»",
- "“{name}” started": "بدأ «{name}»"
+ "“{name}” started": "بدأ «{name}»",
+ "Show notifications": "إظهار الإشعارات"
 }

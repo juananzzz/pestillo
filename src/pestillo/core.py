@@ -51,6 +51,7 @@ def default_config() -> dict:
         "schedules": [],
         "extend_minutes": 15,
         "tray_always": True,
+        "notifications": True,
         "language": "auto",
         "pomodoro": {"work": 50, "break": 10, "rounds": 4},
         "last": {"list": lists[-1]["name"], "mode": "timer", "minutes": 50, "strict": False},
@@ -107,11 +108,24 @@ def fmt_minutes(minutes: int) -> str:
     return _("{m} min", m=minutes)
 
 
-def notify(title: str, body: str, urgent: bool = False, sound: str | None = None) -> None:
+NOTIFY_MS = 6000  # notifications go away on their own after this
+
+
+def notifications_on() -> bool:
+    data = read_json(CONFIG)
+    return data.get("notifications", True) if isinstance(data, dict) else True
+
+
+def notify(title: str, body: str, sound: str | None = None) -> None:
+    """Short-lived desktop notification (and optional sound), unless turned off in Settings."""
+    if not notifications_on():
+        return
     if shutil.which("notify-send"):
         try:
-            subprocess.run(["notify-send", "-a", "Pestillo", "-i", str(ICON),
-                            "-u", "critical" if urgent else "normal", title, body],
+            # Normal urgency + timeout + transient: it disappears by itself and
+            # doesn't pile up in the notification history.
+            subprocess.run(["notify-send", "-a", "Pestillo", "-i", str(ICON), "-u", "normal",
+                            "-t", str(NOTIFY_MS), "-h", "int:transient:1", title, body],
                            timeout=5, capture_output=True)
         except (OSError, subprocess.SubprocessError):
             pass

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Notifications go away on their own after a few seconds. Break and round changes no longer stay on screen until closed.
+- New setting to turn notifications (and their sounds) off. It can be changed during a block.
+
 ## 1.0.0
 
 First public release.

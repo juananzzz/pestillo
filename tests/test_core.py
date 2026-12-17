@@ -176,6 +176,27 @@ class TestConfig(Base):
                 self.assertFalse(forbidden & set(app["processes"]), app["name"])
 
 
+class TestNotify(Base):
+    def calls(self):
+        from unittest import mock
+        with mock.patch.object(core.subprocess, "run") as run, \
+             mock.patch.object(core.shutil, "which", return_value="/usr/bin/notify-send"):
+            core.notify("T", "B")
+        return run.call_args_list
+
+    def test_expires_on_its_own(self):
+        args = self.calls()[0].args[0]
+        self.assertIn("-t", args)
+        self.assertEqual(args[args.index("-u") + 1], "normal")
+        self.assertIn("int:transient:1", args)
+
+    def test_can_be_turned_off(self):
+        c = core.load_config()
+        c["notifications"] = False
+        core.save_config(c)
+        self.assertEqual(self.calls(), [])
+
+
 class TestCloseApps(Base):
     def test_closes_process_by_name(self):
         # Short name (the kernel cuts process names at 15 chars), and argv[0] stays "sleep"

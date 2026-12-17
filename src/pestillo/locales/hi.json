@@ -150,5 +150,6 @@
  "{m} minutes.": "{m} मिनट।",
  "{time} blocked in {n} rounds; ends at {end}.": "{n} राउंड में {time} ब्लॉक; {end} पर खत्म।",
  "“Add time” button": "“समय बढ़ाएँ” बटन",
- "“{name}” started": "“{name}” शुरू हुआ"
+ "“{name}” started": "“{name}” शुरू हुआ",
+ "Show notifications": "सूचनाएँ दिखाएँ"
 }

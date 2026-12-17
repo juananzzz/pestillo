@@ -756,6 +756,11 @@ class SettingsTab(QWidget):
         self.tray = QCheckBox(_("Show the tray icon when not blocking"))
         self.tray.setChecked(c.get("tray_always", True))
         form.addRow("", self.tray)
+        # Saved right away and allowed during a block: it can't be used to skip one.
+        self.notifications = QCheckBox(_("Show notifications"))
+        self.notifications.setChecked(c.get("notifications", True))
+        self.notifications.toggled.connect(self.save_notifications)
+        form.addRow("", self.notifications)
         save = QPushButton(theme_icon("document-save"), _("Save"))
         save.clicked.connect(self.save)
         form.addRow("", save)
@@ -776,11 +781,18 @@ class SettingsTab(QWidget):
         c["language"] = language
         c["extend_minutes"] = self.extend.value()
         c["tray_always"] = self.tray.isChecked()
+        c["notifications"] = self.notifications.isChecked()
         core.save_config(c)
         if changed:
             self.w.restart()
         else:
             info(self, _("Saved."))
+
+    def save_notifications(self, on: bool):
+        c = core.load_config()
+        c["notifications"] = on
+        core.save_config(c)
+        self.w.config["notifications"] = on
 
     def refresh(self, state):
         for field in self.fields:

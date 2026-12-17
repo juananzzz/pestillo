@@ -64,11 +64,11 @@ class Watcher:
         minutes = round((phase["end"] - phase["start"]) / 60)
         if phase["kind"] == "break":
             core.notify(_("Break"), _("{m} free minutes. Open whatever you like.", m=minutes),
-                        urgent=True, sound="complete")
+                        sound="complete")
         else:
             core.notify(_("Back to blocking: round {n} of {total}",
                           n=phase["round"], total=phase["rounds"]),
-                        _("{m} minutes.", m=minutes), urgent=True, sound="bell")
+                        _("{m} minutes.", m=minutes), sound="bell")
 
 
 def _with_tray(watcher: Watcher) -> bool:
